@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyFortune</title>
+    <!-- 별도의 CSS 파일을 분리해 관리합니다 -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="glow-orb" aria-hidden="true"></div>
+      <p class="eyebrow">당신을 위한 특별한 운세가 도착했습니다</p>
+      <h1>MyFortune</h1>
+      <p class="subtitle">
+        하루의 의미를 깨우고, 오늘의 나를 발견하는 시크릿 스튜디오
+      </p>
+    </header>
+
+    <main class="app">
+      <!-- 메인 홈 화면 -->
+      <section id="home" class="view active" data-view>
+        <h2>메뉴 선택</h2>
+        <p class="lede">
+          마음 가는 테스트를 고르면, 즉시 화면이 전환되어 결과까지 안내해 드려요.
+        </p>
+        <div class="button-grid six">
+          <button data-target="fortune" class="primary">오늘의 운세 보기</button>
+          <button data-target="love" class="primary">2025 연애운 테스트</button>
+          <button data-target="personality" class="primary">성격 심리 테스트</button>
+          <button data-target="wealth" class="secondary">금전운 테스트</button>
+          <button data-target="career" class="secondary">직업 · 진로 운세</button>
+          <button data-target="luckyColor" class="secondary">행운 색 테스트</button>
+        </div>
+      </section>
+
+      <!-- 오늘의 운세 -->
+      <section id="fortune" class="view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>오늘의 운세</h2>
+        <p>
+          간단한 정보를 입력하면 그날의 기운을 정밀하게 골라드립니다.
+        </p>
+
+        <div class="fortune-layout">
+          <!-- 사용자 정보 입력 카드 -->
+          <form id="fortuneForm" class="info-card" autocomplete="off">
+            <h3>사용자 정보 입력</h3>
+            <p class="form-lede">입력한 정보는 오늘의 메시지 계산에만 사용됩니다.</p>
+
+            <div class="form-group">
+              <label for="userName">이름</label>
+              <input type="text" id="userName" name="userName" placeholder="예: 김하늘" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userBirth">생년월일</label>
+              <input type="date" id="userBirth" name="userBirth" required />
+            </div>
+
+            <div class="form-group">
+              <label for="userGender">성별</label>
+              <select id="userGender" name="userGender" required>
+                <option value="" disabled selected>성별을 선택하세요</option>
+                <option value="여성">여성</option>
+                <option value="남성">남성</option>
+                <option value="비공개">비공개</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="userMbti">MBTI (선택)</label>
+              <select id="userMbti" name="userMbti">
+                <option value="">선택 안 함</option>
+                <option value="INTJ">INTJ</option>
+                <option value="INTP">INTP</option>
+                <option value="ENTJ">ENTJ</option>
+                <option value="ENTP">ENTP</option>
+                <option value="INFJ">INFJ</option>
+                <option value="INFP">INFP</option>
+                <option value="ENFJ">ENFJ</option>
+                <option value="ENFP">ENFP</option>
+                <option value="ISTJ">ISTJ</option>
+                <option value="ISFJ">ISFJ</option>
+                <option value="ESTJ">ESTJ</option>
+                <option value="ESFJ">ESFJ</option>
+                <option value="ISTP">ISTP</option>
+                <option value="ISFP">ISFP</option>
+                <option value="ESTP">ESTP</option>
+                <option value="ESFP">ESFP</option>
+              </select>
+            </div>
+
+            <button type="submit" class="primary full">운세 확인하기</button>
+          </form>
+
+          <!-- 운세 결과 카드 -->
+          <div class="fortune-result-card" id="fortuneMessageCard" hidden>
+            <h3 id="fortuneHeading">오늘의 메시지</h3>
+            <div class="fortune-message">
+              <div class="fortune-icon" id="fortuneIcon">✨</div>
+              <p id="fortuneMessageText">오늘의 메시지가 곧 준비됩니다.</p>
+            </div>
+            <p class="fortune-extra" id="fortuneExtraText"></p>
+            <button class="outline full" id="fortuneAgain">다시 하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 반복되는 테스트 섹션: 공통 구조 -->
+      <section id="love" class="view test-view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>2025 연애운 테스트</h2>
+        <p class="lede">
+          총 10개의 질문과 4개의 선택지로 나만의 연애 기운을 점수로 계산합니다.
+        </p>
+        <div class="test-body">
+          <div class="test-question" id="loveQuestionBox"></div>
+          <div class="test-result" id="loveResult"></div>
+        </div>
+      </section>
+
+      <section id="personality" class="view test-view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>성격 심리 테스트</h2>
+        <p class="lede">10개의 A/B/C 질문으로 성향을 가볍게 체크해요.</p>
+        <div class="test-body">
+          <div class="test-question" id="personalityQuestionBox"></div>
+          <div class="test-result" id="personalityResult"></div>
+        </div>
+      </section>
+
+      <section id="wealth" class="view test-view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>금전운 테스트</h2>
+        <p class="lede">8개의 재정 습관 질문으로 올해의 금전 흐름을 체크합니다.</p>
+        <div class="test-body">
+          <div class="test-question" id="wealthQuestionBox"></div>
+          <div class="test-result" id="wealthResult"></div>
+        </div>
+      </section>
+
+      <section id="career" class="view test-view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>직업 · 진로 운세 테스트</h2>
+        <p class="lede">9개의 질문으로 커리어 에너지를 탐색해보세요.</p>
+        <div class="test-body">
+          <div class="test-question" id="careerQuestionBox"></div>
+          <div class="test-result" id="careerResult"></div>
+        </div>
+      </section>
+
+      <section id="luckyColor" class="view test-view" data-view>
+        <button class="ghost" data-target="home">← 메인으로</button>
+        <h2>행운 색 테스트</h2>
+        <p class="lede">8개의 취향 질문으로 오늘의 행운 컬러 팔레트를 완성합니다.</p>
+        <div class="test-body">
+          <div class="test-question" id="luckyColorQuestionBox"></div>
+          <div class="test-result" id="luckyColorResult"></div>
+        </div>
+      </section>
+
+      <!-- 단일 하단 광고 -->
+      <div class="ad-area"><!-- AD AREA ONLY --></div>
+    </main>
+
+    <footer>
+      ⓒ 2025 MyFortune. 감성과 직감을 위한 모든 테스트는 재미로 즐겨주세요.
+    </footer>
+
+    <!-- 기능 스크립트 분리 -->
+    <script src="app.js"></script>
+  </body>
+</html>
+
